@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADPedia | One Source</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ── Paleta corporativa One Source ── */
+    --p1375:#F7A730;   /* Pantone 1375 C */
+    --p1575:#F58433;   /* Pantone 1575 C */
+    --p159 :#BE5826;   /* Pantone 159 C  */
+    --p425 :#565E64;   /* Pantone 425 C  */
+    --p3115:#00BED6;   /* Pantone 3115 C */
+    --p3135:#008AAB;   /* Pantone 3135 C */
+    --p3145:#00758D;   /* Pantone 3145 C */
+
+    --key70:#4D4D4D;
+    --key56:#707070;
+    --gray-soft:#8A9096;
+    --paper:#FFFFFF;
+    --wash:#F6F7F8;
+    --line:#E3E6E8;
+    --amber-wash:#FEF4E6;
+    --cyan-wash:#E5F9FC;
+
+    --radius:16px;
+    --maxw:1140px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:180px}
+
+  body{
+    background:var(--paper);
+    color:var(--key70);
+    font-family:'Poppins',system-ui,-apple-system,sans-serif;
+    font-size:15.5px;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ────────────── Encabezado ────────────── */
+  .hero{position:relative;padding:52px 0 46px;overflow:hidden}
+
+  /* Formas orgánicas decorativas de marca */
+  .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+  .b1{width:230px;height:230px;background:var(--p3115);opacity:.13;top:-70px;right:8%}
+  .b2{width:130px;height:130px;background:var(--p1375);opacity:.18;top:120px;right:2%}
+  .b3{width:78px;height:78px;background:var(--p3135);opacity:.12;top:36px;right:20%}
+  .hero .wrap{position:relative;z-index:1}
+
+  .brandbar{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  #logo{height:46px;width:auto}
+  .logo-slot{
+    display:flex;align-items:center;justify-content:center;
+    height:46px;padding:0 18px;
+    border:1.5px dashed var(--line);border-radius:8px;
+    font-size:11px;font-weight:500;color:var(--gray-soft);
+    letter-spacing:.04em;
+  }
+
+  .eyebrow{
+    font-size:11.5px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--p3135);
+    margin-bottom:10px;
+  }
+  h1{
+    font-size:clamp(44px,8vw,72px);
+    font-weight:700;
+    line-height:1.02;
+    letter-spacing:-.02em;
+    color:var(--p1375);
+    margin-bottom:14px;
+  }
+  .subhead{
+    font-size:clamp(19px,2.4vw,25px);
+    font-weight:600;
+    line-height:1.32;
+    color:var(--p3115);
+    max-width:22ch;
+    margin-bottom:16px;
+  }
+  .lede{max-width:60ch;color:var(--key56);font-size:15.5px}
+
+  /* ────────────── Barra pegajosa ────────────── */
+  .toolbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1.5px solid var(--line);
+  }
+  .toolbar-inner{padding:15px 28px 13px;max-width:var(--maxw);margin:0 auto}
+
+  .search-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .search-box{position:relative;flex:1;min-width:230px}
+  .search-box svg{
+    position:absolute;left:17px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;stroke:var(--gray-soft);fill:none;stroke-width:2;
+  }
+  #search{
+    width:100%;
+    padding:13px 66px 13px 47px;
+    font-family:'Poppins',sans-serif;font-size:15px;font-weight:400;
+    color:var(--key70);
+    background:var(--wash);
+    border:1.5px solid var(--line);
+    border-radius:12px;outline:none;
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  #search::placeholder{color:var(--gray-soft)}
+  #search:focus{background:#fff;border-color:var(--p3115);box-shadow:0 0 0 4px var(--cyan-wash)}
+
+  .kbd{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    font-size:11px;font-weight:600;color:var(--gray-soft);
+    background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:2px 9px;pointer-events:none;transition:opacity .15s;
+  }
+  #search:not(:placeholder-shown) ~ .kbd{opacity:0}
+
+  .count{font-size:12.5px;font-weight:500;color:var(--gray-soft);white-space:nowrap}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{
+    font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:500;
+    color:var(--key56);background:#fff;
+    border:1.5px solid var(--line);border-radius:99px;
+    padding:6px 16px;cursor:pointer;transition:all .15s;
+  }
+  .chip:hover{border-color:var(--p3115);color:var(--p3135)}
+  .chip[aria-pressed="true"]{background:var(--p3135);border-color:var(--p3135);color:#fff}
+  .chip:focus-visible{outline:2px solid var(--p1575);outline-offset:2px}
+
+  .rail{display:flex;gap:2px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+  .rail a{
+    font-size:12.5px;font-weight:600;color:var(--key56);
+    text-decoration:none;padding:5px 11px;border-radius:8px;transition:all .15s;
+  }
+  .rail a:hover{background:var(--p1375);color:#fff}
+  .rail a:focus-visible{outline:2px solid var(--p1575);outline-offset:1px}
+  .rail a.empty{opacity:.2;pointer-events:none}
+
+  /* ────────────── Contenido ────────────── */
+  main{padding:42px 0 76px}
+  .letter-block{margin-bottom:42px}
+  .letter-block[hidden]{display:none}
+
+  .letter-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .letter-head h2{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--p1375);line-height:1}
+  .letter-head .rule{flex:1;height:1.5px;background:var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:16px}
+
+  .entry{
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px 24px;
+    transition:border-color .18s,transform .18s,box-shadow .18s;
+  }
+  .entry:hover{border-color:var(--p3115);transform:translateY(-2px);box-shadow:0 10px 26px rgba(86,94,100,.09)}
+  .entry[hidden]{display:none}
+
+  .entry-top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:7px}
+  .term{font-size:18px;font-weight:700;letter-spacing:.005em;color:var(--p425)}
+
+  .tag{
+    font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--key56);background:var(--wash);
+    border-radius:99px;padding:4px 11px;white-space:nowrap;
+  }
+  .tag.apex{background:var(--cyan-wash);color:var(--p3145)}
+  .tag.eng{background:var(--amber-wash);color:var(--p159)}
+
+  /* El caret lateral es el marcador de lista de la marca */
+  .expansion{
+    position:relative;
+    padding-left:17px;
+    font-size:15.5px;font-weight:600;line-height:1.35;
+    color:var(--p3135);
+    margin-bottom:9px;
+  }
+  .expansion::before{
+    content:"\203A";
+    position:absolute;left:0;top:-1px;
+    color:var(--p1575);font-weight:600;
+  }
+
+  .def{font-size:14px;font-weight:400;color:var(--key56)}
+  .def a{color:var(--p3135);text-decoration:underline;text-underline-offset:2px}
+  .def p + p{margin-top:9px}
+
+  /* Estado vacío */
+  .empty-state{
+    display:none;text-align:center;padding:66px 24px;
+    background:var(--wash);border:1.5px dashed var(--line);border-radius:var(--radius);
+  }
+  .empty-state.show{display:block}
+  .empty-state h3{font-size:21px;font-weight:600;color:var(--p425);margin-bottom:8px}
+  .empty-state p{color:var(--key56);font-size:14.5px}
+  .empty-state button{
+    margin-top:18px;font-family:'Poppins',sans-serif;
+    font-size:13.5px;font-weight:600;color:#fff;
+    background:var(--p1575);border:none;border-radius:10px;
+    padding:11px 24px;cursor:pointer;transition:background .15s;
+  }
+  .empty-state button:hover{background:var(--p159)}
+
+  /* ────────────── Pie ────────────── */
+  footer{background:var(--p425);color:#D9DDE0;padding:42px 0;margin-top:10px}
+  footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+  footer p{font-size:14.5px;max-width:52ch;line-height:1.7}
+  footer a{color:var(--p1375);font-weight:600;text-decoration:none;border-bottom:1.5px solid transparent;transition:border-color .15s}
+  footer a:hover{border-bottom-color:var(--p1375)}
+  .footer-meta{font-size:12px;color:var(--gray-soft);letter-spacing:.03em}
+
+  @media (prefers-reduced-motion:no-preference){
+    .letter-block{animation:rise .45s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  }
+
+  @media (max-width:600px){
+    .hero{padding:34px 0 32px}
+    .wrap{padding:0 18px}
+    .toolbar-inner{padding:12px 18px}
+    .grid{grid-template-columns:1fr}
+    .rail{gap:0}
+    .rail a{padding:5px 8px;font-size:12px}
+    .b1,.b2,.b3{display:none}
+    html{scroll-padding-top:200px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="wrap">
+    <!-- Reemplazá el src por el logo oficial (PNG o SVG del kit de marca).
+         Si el archivo no existe, se muestra el recuadro punteado. -->
+    <div class="brandbar">
+      <img id="logo" src="logo-onesource.svg" alt="One Source"
+           onerror="this.style.display='none';document.getElementById('logoSlot').style.display='flex'">
+      <span class="logo-slot" id="logoSlot" style="display:none">LOGO ONE SOURCE</span>
+    </div>
+
+    <div class="eyebrow">Glosario interno</div>
+    <h1>ADPedia</h1>
+    <p class="subhead">Siglas, términos y abreviaturas que usamos todos los días.</p>
+    <p class="lede">Buscá lo que necesites o navegá por letra. Están ordenados alfabéticamente para que encontrarlos te lleve segundos.</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar una sigla o su significado…" autocomplete="off" aria-label="Buscar en el glosario">
+        <span class="kbd">/</span>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo">
+      <button class="chip" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="chip" data-filter="sigla" aria-pressed="false">Siglas</button>
+      <button class="chip" data-filter="abreviatura" aria-pressed="false">Abreviaturas</button>
+      <button class="chip" data-filter="apex" aria-pressed="false">Terminología interna</button>
+      <button class="chip" data-filter="ingles" aria-pressed="false">En inglés</button>
+    </div>
+    <nav class="rail" id="rail" aria-label="Índice alfabético"></nav>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div id="glossary"></div>
+    <div class="empty-state" id="empty">
+      <h3>Sin resultados</h3>
+      <p>No encontramos nada que coincida con tu búsqueda. Probá con menos letras o revisá los filtros activos.</p>
+      <button id="reset">Limpiar búsqueda</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>¿Falta un término o necesitás otra información? Enviá tu consulta por ticket desde <a href="https://accounts.zoho.com/signin?servicename=SDPOnDemand&amp;serviceurl=https%3A%2F%2Fservicedesk.onesourcecorp.com%2Fjsp%2Findex.jsp&amp;iam_ovtt=none-5cafe3ebf10400da4897fb7ba6b995a0d14dedcfa16c52f3adb290924196bd1c3d2d79b7116935bc957021dc540b719f22cdcb0d1f546a8adc8f253e75c19218&amp;signupurl=https%3A%2F%2Fsdpondemand.manageengine.com%2FAccountCreation.do&amp;hide_secure=true&amp;hideyahoosignin=true&amp;hidefbconnect=true&amp;portal_id=751152385&amp;hide_signup=true" target="_blank" rel="noopener">ServiceDesk+</a></p>
+    <span class="footer-meta">&copy; One Source</span>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+ {t:"ABM",e:"Alta, Baja o Modificación",k:"sigla",d:"Refiere a cualquier tipo de modificación sobre el estado actual de lo que se esté hablando."},
+ {t:"ACSA",e:"Apex Chaco S.A.",k:"sigla",d:"Una de las tres razones sociales que forman parte del grupo Apex."},
+ {t:"ADP",e:"Administración de Personal",k:"sigla",d:"Área de Apex que se encarga de administrar los movimientos y modificaciones que surgen dentro del vínculo entre el colaborador o colaboradora y la empresa."},
+ {t:"AP",e:"Atención al Personal",k:"abreviatura",d:"Parte del área de ADP que se encarga de la atención interna a los colaboradores y colaboradoras de Apex."},
+ {t:"ART",e:"Aseguradora de Riesgos de Trabajo",k:"sigla",d:"Empresas privadas con fines de lucro contratadas por los empleadores para asesorarlos en las medidas de prevención de riesgos del trabajo y para reparar los daños en casos de accidentes de trabajo o enfermedades de origen laboral."},
+ {t:"ASAP",e:"As Soon As Possible",k:"sigla ingles",d:"Se traduce como «lo más pronto posible». Se utiliza para expresar apuro o necesidad de urgencia acerca de un pedido."},
+ {t:"AUXILIAR",e:"",k:"apex",d:"Persona que se encuentra en un proceso de formación teórica/práctica y realiza tareas en reemplazo de otros colaboradores/as que tienen otro puesto de trabajo, por un tiempo determinado. Los auxiliares se eligen a través de un proceso de búsqueda llamado «Génesis de Talento» y puede ser para cualquier área en la que se necesite ayuda."},
+
+ {t:"BOS",e:"Boleto Obrero Social",k:"sigla",d:"Programa provincial impulsado por el Gobierno de Córdoba para disminuir el costo del pasaje en colectivo al 50% para los trabajadores que cumplan ciertos requisitos."},
+ {t:"BPO",e:"Business Process Outsourcing",k:"sigla ingles",d:"Se traduce como «tercerización de procesos de negocios». Es la subcontratación de funciones de procesos de negocios a proveedores de servicios, normalmente externos a una compañía, de modo que ésta se pueda concentrar en su negocio y la estrategia."},
+
+ {t:"CEO",e:"Chief Executive Officer",k:"sigla ingles",d:"Persona encargada de dirigir la organización, su máximo responsable a nivel operativo. En español, director/a general o director/a ejecutivo/a de una compañía."},
+ {t:"CFO",e:"Chief Financial Officer",k:"sigla ingles",d:"Director/a Financiero/a de una compañía. Se encarga de la planificación económica y financiera de la empresa."},
+ {t:"CH",e:"Capital Humano",k:"abreviatura",d:"Área perteneciente a la dirección de Recursos Humanos de Apex."},
+ {t:"CIMSA",e:"Centro Interacción Multimedia S.A.",k:"sigla",d:"Corresponde a una de las tres razones sociales que forman parte del grupo Apex."},
+ {t:"CPO",e:"Chief People Officer",k:"sigla ingles",d:"Director/a de Personas o área global de Recursos Humanos, que se encarga de garantizar la cultura Apex en cualquier lugar donde estemos, diseñando y desplegando un modelo cultural cercano, orientado al logro de resultados, con la máxima satisfacción de colaboradores, colaboradoras y clientes."},
+ {t:"CTO",e:"Chief Technology Officer",k:"sigla ingles",d:"Director/a tecnológico/a que se encarga del desarrollo y el correcto funcionamiento de los sistemas informáticos desde el punto de vista de la ejecución."},
+ {t:"CX",e:"Customer Experience",k:"sigla ingles",d:"Se traduce como «experiencia cliente» y refiere al conjunto de experiencias que cualquier cliente tiene durante su paso por la compañía: desde antes de comenzar la relación e incluso hasta después de haberla finalizado."},
+
+ {t:"DD.JJ.",e:"Declaraciones Juradas",k:"abreviatura",d:"Proveniente del marco jurídico, hace referencia a manifestaciones escritas cuya veracidad es asegurada mediante un juramento ante una autoridad judicial o administrativa."},
+
+ {t:"FYI",e:"For Your Information",k:"abreviatura ingles",d:"Muy utilizado en mails. Se traduce como «para tu información». Se usa regularmente al reenviar mails, para mantener a los destinatarios al tanto de la información que contiene lo que se reenvía."},
+
+ {t:"G&A",e:"General and Administrative",k:"sigla ingles",d:"Se traduce como «administrativos y staff» para el contexto de Apex. Se utiliza para designar a aquellas áreas y puestos que son transversales a la compañía y no pertenecen a ninguna cuenta específica."},
+ {t:"GDP",e:"Gestión de Presentismo",k:"apex",d:"Se encuentra en Apex WAY, en el módulo Resuelvo, en el cual se puede verificar y consultar la asistencia de los colaboradores/as, así como solicitar licencias."},
+ {t:"GIT",e:"Gestión Integral de Tiempos",k:"apex",d:"Programa en el que se carga y administra la información referente a los horarios, jornadas y presentismo de los representantes, supervisores y JCC de una cuenta, para su liquidación mensual."},
+ {t:"GT",e:"Génesis de Talento",k:"apex",d:"Proceso de búsqueda y formación que se realiza desde Apex para buscar a un auxiliar."},
+ {t:"GTE.",e:"Gerente / Gerenta",k:"abreviatura",d:"Abreviatura que hace referencia a las y los Gerentes de la compañía."},
+
+ {t:"Holding",e:"",k:"apex",d:"Se refiere a la organización y estructura de las operaciones y su gestión, mediante la agrupación de los países de Chile, Colombia, Brasil, Paraguay, Perú y Honduras en una Vicepresidencia."},
+ {t:"HR",e:"Human Resources",k:"sigla ingles",d:"Se traduce como «Recursos Humanos». Es una denominación abreviada que se usa para nombrar a esta área."},
+
+ {t:"IT",e:"Information Technology",k:"abreviatura ingles",d:"«Tecnologías de la información» en español. Se utiliza en Apex para denominar al área o puestos que se encargan del estudio, diseño, desarrollo, aplicación, implementación, soporte o mantenimiento de los sistemas informáticos."},
+
+ {t:"JCC",e:"Jefe de Call Center",k:"apex",d:"Puesto dentro de una cuenta que cumple el rol de liderar a los supervisores y coordinar las acciones que los engloban."},
+ {t:"JP",e:"Job Posting",k:"sigla ingles",d:"Traducido al español como «postulación a un rol de trabajo». Se utiliza en Apex para designar las búsquedas internas que surgen para cambios de puesto."},
+
+ {t:"LEP",e:"Licencia por Enfermedad Prolongada",k:"abreviatura",d:"Refiere a las ausencias que se extienden por más de 7 días corridos, o que sumen más de 7 días pero que no superen los 15 días entre una y la otra."},
+ {t:"LT",e:"Líder Transformacional",k:"abreviatura",d:"Rol del área de RH cuya misión es promover y facilitar el desarrollo de los líderes de sus cuentas a cargo, acompañándolos para lograr el fortalecimiento de vínculos basados en la cercanía, los valores organizacionales y la necesidad de cambio, a fin de contribuir a los resultados de performance junto con la máxima satisfacción y orgullo de los colaboradores que integran la cuenta."},
+
+ {t:"OPS",e:"Operaciones",k:"abreviatura",d:"En Apex, cuando se habla de «la Operación» nos referimos a todos los integrantes de las cuentas: desde los representantes, supervisores y JCC hasta las áreas soporte como calidad."},
+ {t:"OS",e:"Obra Social",k:"abreviatura",d:"Abreviatura utilizada para referirse a la cobertura de salud del colaborador o colaboradora."},
+
+ {t:"PVI / PSI",e:"Para vuestra información / Para su información",k:"abreviatura",d:"Traducción al español de FYI. Se usa regularmente al reenviar mails que se consideran importantes, para mantener a los destinatarios al tanto de la información que contiene el mail original."},
+
+ {t:"RAC / REP",e:"Representante de Atención al Cliente",k:"abreviatura",d:"Persona que se encarga de proporcionar a los usuarios información y soporte con relación a los productos o servicios que comercializa la empresa en la que trabaja."},
+ {t:"RR.LL.",e:"Relaciones Laborales",k:"sigla",d:"Área que se encarga de mantener, hacer respetar y actualizar el marco jurídico-laboral de todas las acciones que se llevan a cabo en la compañía."},
+ {t:"RSyS",e:"Responsabilidad Social y Sustentabilidad",k:"abreviatura",d:"Área de Apex que crea procesos e iniciativas para materializar nuestra misión como empresa: dejar el mundo mejor de cómo lo encontramos. Su objetivo es motivar y facilitar opciones para la participación voluntaria de todos los que hacemos Apex, generando orgullo en nuestros colaboradores por la manera en que dejamos nuestra huella en la comunidad."},
+
+ {t:"STAFF",e:"",k:"apex",d:"Refiere a todas y todos los colaboradores de Apex que se encuentran trabajando en un puesto considerado «fuera de convenio» para el pago de haberes.|En el caso que engloba a G&A, se utiliza para designar a aquellos roles que son transversales a la compañía y no pertenecen a ninguna cuenta específica."},
+ {t:"SUP",e:"Supervisor / Supervisora",k:"abreviatura",d:"Abreviatura del rol que lidera a un equipo de representantes dentro de una cuenta."},
+
+ {t:"TCL",e:"Telegrama",k:"abreviatura",d:"Abreviatura utilizada para referirse a un telegrama."},
+ {t:"TGSA",e:"Thinking Green S.A.",k:"sigla",d:"Corresponde a una de las tres razones sociales que forman parte del grupo Apex."},
+ {t:"TR",e:"Tu Recibo",k:"abreviatura",d:'Denominación que se le da a la plataforma digital <a href="https://apexamerica.turecibo.com/" target="_blank" rel="noopener">apexamerica.turecibo.com</a>, donde se cargan los documentos digitales de la compañía.'},
+
+ {t:"VP",e:"Vicepresidente / Vicepresidenta",k:"abreviatura",d:"Rol de la compañía cuya misión es liderar y supervisar las operaciones y estrategias globales del negocio en los países a su cargo, a fin de maximizar la rentabilidad y la creación de valor para los accionistas, y asegurar el crecimiento sostenible."},
+
+ {t:"WFM",e:"Workforce Management",k:"sigla ingles",d:"Se traduce como «la gestión de la fuerza laboral». En Apex se refiere al área o rol que se encarga de planificar la cantidad de personal adecuada, en el lugar y momento indicado, con el conocimiento necesario para realizar las tareas que solicita el cliente."}
+];
+const LABEL = {
+  "sigla":"Sigla",
+  "sigla ingles":"Sigla en inglés",
+  "abreviatura":"Abreviatura",
+  "abreviatura ingles":"Abreviatura en inglés",
+  "apex":"Terminología interna"
+};
+
+const norm  = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const strip = s => s.replace(/<[^>]*>/g,"");
+
+const glossary = document.getElementById("glossary");
+const rail     = document.getElementById("rail");
+const search   = document.getElementById("search");
+const countEl  = document.getElementById("count");
+const emptyEl  = document.getElementById("empty");
+
+const groups = {};
+DATA.forEach(item => {
+  const L = norm(item.t)[0].toUpperCase();
+  (groups[L] = groups[L] || []).push(item);
+});
+const letters = Object.keys(groups).sort();
+
+letters.forEach(L => {
+  const block = document.createElement("section");
+  block.className = "letter-block";
+  block.id = "letra-" + L;
+  block.dataset.letter = L;
+
+  const head = document.createElement("div");
+  head.className = "letter-head";
+  head.innerHTML = '<h2>' + L + '</h2><span class="rule"></span>';
+  block.appendChild(head);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+
+  groups[L].forEach(item => {
+    const card = document.createElement("article");
+    card.className = "entry";
+    card.dataset.kind = item.k;
+    card.dataset.haystack = norm(item.t + " " + item.e + " " + strip(item.d));
+
+    const tagClass = item.k === "apex" ? "apex" : (item.k.indexOf("ingles") > -1 ? "eng" : "");
+    const body = item.d.split("|").map(p => "<p>" + p + "</p>").join("");
+
+    card.innerHTML =
+      '<div class="entry-top"><span class="term">' + item.t + '</span>' +
+      '<span class="tag ' + tagClass + '">' + LABEL[item.k] + '</span></div>' +
+      (item.e ? '<div class="expansion">' + item.e + '</div>' : '') +
+      '<div class="def">' + body + '</div>';
+
+    grid.appendChild(card);
+  });
+
+  block.appendChild(grid);
+  glossary.appendChild(block);
+
+  const link = document.createElement("a");
+  link.href = "#letra-" + L;
+  link.textContent = L;
+  link.dataset.letter = L;
+  rail.appendChild(link);
+});
+
+let activeFilter = "all";
+
+function matchesFilter(kind){
+  if (activeFilter === "all") return true;
+  if (activeFilter === "ingles") return kind.indexOf("ingles") > -1;
+  if (activeFilter === "apex")   return kind === "apex";
+  if (activeFilter === "sigla")  return kind.indexOf("sigla") === 0;
+  if (activeFilter === "abreviatura") return kind.indexOf("abreviatura") === 0;
+  return true;
+}
+
+function apply(){
+  const q = norm(search.value.trim());
+  let visible = 0;
+
+  document.querySelectorAll(".letter-block").forEach(block => {
+    let shown = 0;
+    block.querySelectorAll(".entry").forEach(card => {
+      const ok = matchesFilter(card.dataset.kind) && (!q || card.dataset.haystack.indexOf(q) > -1);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    block.hidden = shown === 0;
+    visible += shown;
+
+    const link = rail.querySelector('a[data-letter="' + block.dataset.letter + '"]');
+    if (link) link.classList.toggle("empty", shown === 0);
+  });
+
+  countEl.textContent = visible === DATA.length
+    ? DATA.length + " términos"
+    : visible + " de " + DATA.length;
+  emptyEl.classList.toggle("show", visible === 0);
+}
+
+search.addEventListener("input", apply);
+
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+    chip.setAttribute("aria-pressed","true");
+    activeFilter = chip.dataset.filter;
+    apply();
+  });
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  search.value = "";
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed","false"));
+  document.querySelector('.chip[data-filter="all"]').setAttribute("aria-pressed","true");
+  activeFilter = "all";
+  apply();
+  search.focus();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== search){ e.preventDefault(); search.focus(); }
+  if (e.key === "Escape" && document.activeElement === search){ search.value = ""; apply(); }
+});
+
+apply();
+</script>
+</body>
+</html>
